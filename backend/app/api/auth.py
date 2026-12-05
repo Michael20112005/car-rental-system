@@ -1,9 +1,10 @@
 from flask import Blueprint, session
 
 from ..application import auth
+from ..domain.contacts import normalize_phone
 from ..domain.credentials import normalize_email, validate_new_password
 from .security import api_database, guest_write, require_session_configuration, session_token, session_user, sign_in
-from .validation import payload, phone_number, text_field
+from .validation import payload, text_field
 
 
 auth_api = Blueprint("auth", __name__, url_prefix="/auth")
@@ -37,7 +38,7 @@ def get_session():
 @guest_write
 def register():
     fields = payload({"email": normalize_email, "password": validate_new_password, "fullName": text_field(160),
-                      "address": text_field(300), "phone": phone_number})
+                      "address": text_field(300), "phone": normalize_phone})
     account = auth.register_customer(api_database(), email=fields["email"], password=fields["password"],
                                      full_name=fields["fullName"], address=fields["address"], phone=fields["phone"])
     return {"user": account_json(account), "csrfToken": sign_in(account.id)}, 201

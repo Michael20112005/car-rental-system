@@ -39,6 +39,7 @@ class Database:
 def configure_connection(connection, _record):
     # SQLAlchemy's begin event is responsible for starting SQLite transactions.
     connection.isolation_level = None
+    connection.create_function("casefold", 1, str.casefold, deterministic=True)
     cursor = connection.cursor()
     try:
         cursor.execute("PRAGMA foreign_keys = ON")

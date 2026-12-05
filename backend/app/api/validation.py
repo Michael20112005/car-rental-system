@@ -53,14 +53,6 @@ def text_field(limit: int):
     return parse
 
 
-def phone_number(value: object) -> str:
-    if isinstance(value, str) and len(value) <= 40:
-        compact = re.sub(r"[\s().-]", "", value)
-        if re.fullmatch(r"\+?[0-9]{5,18}", compact):
-            return compact
-    raise ValueError("Вкажіть телефон із 5–18 цифр, з міжнародним префіксом або без нього.")
-
-
 def json_boolean(value: object) -> bool:
     if type(value) is not bool:
         raise ValueError("Очікується true або false.")

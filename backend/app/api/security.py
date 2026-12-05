@@ -30,11 +30,6 @@ def session_user(db_session: Session):
     return user
 
 
-def session_admin(db_session: Session):
-    require_session_configuration()
-    return access.require_admin(session_user(db_session))
-
-
 def session_token() -> str:
     token = session.get("csrf_token")
     if token is None:
@@ -55,6 +50,11 @@ def guest_write(view):
     return view
 
 
+def admin_write(view):
+    view.admin_write = True
+    return view
+
+
 def protect_writes() -> None:
     if request.method not in {"POST", "PATCH", "PUT", "DELETE"}:
         return
@@ -64,7 +64,8 @@ def protect_writes() -> None:
         if "user_id" not in session:
             access.require_active(None)
         with api_database().transaction() as db_session:
-            access.require_active(session_user(db_session))
+            check_role = access.require_admin if getattr(view, "admin_write", False) else access.require_active
+            check_role(session_user(db_session))
 
     expected = session.get("csrf_token")
     received = request.headers.get("X-CSRF-Token")

@@ -1,4 +1,5 @@
 import sqlite3
+from logging import getLogger
 
 from flask import current_app, jsonify, request
 from sqlalchemy.exc import OperationalError
@@ -27,6 +28,15 @@ HTTP_ERRORS = {
     413: ("payload_too_large", "Перевищено припустимий розмір запиту."),
     415: ("unsupported_media_type", "Надішліть дані як application/json."),
 }
+
+
+def suppress_development_request_logs() -> None:
+    getLogger("werkzeug").addFilter(omit_request_details)
+
+
+def omit_request_details(record) -> bool:
+    # Werkzeug's development request lines can include contact searches in the URL.
+    return " - - [" not in str(record.msg)
 
 
 def error_response(code: str, message: str, status: int, fields=None):

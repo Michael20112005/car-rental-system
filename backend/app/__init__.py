@@ -12,7 +12,7 @@ def create_app(config: dict | None = None) -> Flask:
     from werkzeug.exceptions import HTTPException
 
     from .api import api
-    from .api.errors import http_error
+    from .api.errors import http_error, suppress_development_request_logs
     from .cli import register_commands
     from .config import load_config, valid_session_secret
     from .persistence.transactions import Database
@@ -28,5 +28,6 @@ def create_app(config: dict | None = None) -> Flask:
     app.extensions["database"] = Database(path)
     app.register_blueprint(api)
     app.register_error_handler(HTTPException, http_error)
+    suppress_development_request_logs()
     register_commands(app)
     return app
