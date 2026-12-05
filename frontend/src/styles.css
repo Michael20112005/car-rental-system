@@ -1,0 +1,27 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #182c34;
+  background: #eef3f3;
+}
+
+main {
+  max-width: 48rem;
+  margin: 12vh auto 0;
+  padding: 0 1.5rem 2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 4rem);
+  letter-spacing: -0.04em;
+}
+
+.status {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 0.25rem solid currentColor;
+  background: #fff;
+}
+
+.ready { color: #186248; }
+.error { color: #982c2c; }
