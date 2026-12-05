@@ -1,14 +1,13 @@
-from datetime import date, datetime, timedelta
-from zoneinfo import ZoneInfo
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import and_, or_, select
 
-from ..domain.models import Car, CarStatus, Rental, RentalStatus
+from ..domain.models import Car, CarStatus, Rental, RentalStatus, kyiv_date
 from .errors import ApplicationError
 
 
 def kyiv_today() -> date:
-    return datetime.now(ZoneInfo("Europe/Kyiv")).date()
+    return kyiv_date(datetime.now(UTC))
 
 
 def validate_period(start: date | None, end: date | None, today: date) -> None:
@@ -35,12 +34,15 @@ def confirmed_reservation_exists(car_id, today: date):
     return select(Rental.id).where(Rental.car_id == car_id, live_confirmed(today)).exists()
 
 
-def calendar_conflict_exists(car_id, start: date, end: date, today: date):
+def calendar_conflict_exists(car_id, start: date, end: date, today: date, *, exclude_rental_id: int | None = None):
     active = Rental.status == RentalStatus.ACTIVE
     overlap = and_(Rental.planned_start_date < end, Rental.expected_return_date > start)
     blocked = or_(and_(active, Rental.expected_return_date < today),
                   and_(or_(active, live_confirmed(today)), overlap))
-    return select(Rental.id).where(Rental.car_id == car_id, blocked).exists()
+    statement = select(Rental.id).where(Rental.car_id == car_id, blocked)
+    if exclude_rental_id is not None:
+        statement = statement.where(Rental.id != exclude_rental_id)
+    return statement.exists()
 
 
 def availability_columns(today: date, start: date | None, end: date | None):

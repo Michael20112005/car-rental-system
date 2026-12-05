@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -38,8 +38,8 @@ def list_cars(session: Session, actor: User | None, filters: dict):
     return rows, page, page_size, total
 
 
-def car_details(session: Session, actor: User | None, car_id: int, filters: dict):
-    today = kyiv_today()
+def car_details(session: Session, actor: User | None, car_id: int, filters: dict, *, today: date | None = None):
+    today = today if today is not None else kyiv_today()
     start, end = filters.get("startDate"), filters.get("endDate")
     validate_period(start, end, today)
     statement = select(Car, *availability_columns(today, start, end)).where(Car.id == car_id)
