@@ -10,10 +10,11 @@ describe('getHealth', () => {
     const { signal } = new AbortController();
 
     await expect(getHealth(signal)).resolves.toEqual({ status: 'ok' });
-    expect(fetchMock).toHaveBeenCalledWith('/api/v1/health', {
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/health', expect.objectContaining({
+      method: 'GET',
       headers: { Accept: 'application/json' },
       signal,
-    });
+    }));
   });
 
   it('rejects an HTTP error from the API', async () => {

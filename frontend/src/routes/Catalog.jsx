@@ -1,8 +1,24 @@
 import { Link, useSearchParams } from 'react-router';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useResource } from '../api/useResource.js';
 import { Badge, Empty, Field, Money, PageTitle, Pager, QueryForm, Result } from '../components/ui.jsx';
 import { kyivDate } from '../utils/format.js';
+
+const typeLabels = {
+  SEDAN: 'Седан', HATCHBACK: 'Хетчбек', WAGON: 'Універсал', SUV: 'Кросовер',
+  VAN: 'Мікроавтобус', CITY_CAR: 'Міський автомобіль',
+};
+
+export const carTypeLabel = (value) => typeLabels[value] || value;
+
+export function CarTypeFilter({ value }) {
+  const id = useId();
+  return <>
+    <Field label="Тип" name="carType" defaultValue={value} placeholder="Наприклад, SUV" list={id} maxLength={50} />
+    <datalist id={id}>{Object.entries(typeLabels).map(([code, label]) =>
+      <option key={code} value={code} label={label} />)}</datalist>
+  </>;
+}
 
 export function CarArt() {
   return <div className="car-art" aria-hidden="true">
@@ -27,7 +43,7 @@ function CarCard({ car, startDate, endDate }) {
   return <article className="car-card">
     <CarArt />
     <div className="card-body">
-      <p className="muted car-meta">{car.carType} · {car.modelYear}</p>
+      <p className="muted car-meta">{carTypeLabel(car.carType)} · {car.modelYear}</p>
       <h2>{car.brand} {car.model}</h2>
       <div className="badges">
         <Badge tone={car.available ? 'success' : 'warning'}>
@@ -58,7 +74,7 @@ export default function Catalog() {
     <PageTitle intro="Підберіть автомобіль і перевірте, чи доступний він на потрібні дати.">Каталог автомобілів</PageTitle>
     <QueryForm>
       <Field label="Марка" name="brand" defaultValue={query.brand} placeholder="Наприклад, Toyota" maxLength={80} />
-      <Field label="Тип" name="carType" defaultValue={query.carType} placeholder="Наприклад, Седан" maxLength={50} />
+      <CarTypeFilter value={query.carType} />
       <Field label="Рік випуску" name="modelYear" type="number" min="1900" max={today.slice(0, 4)} defaultValue={query.modelYear} />
       <Field label="Дата видачі" name="startDate" type="date" min={today} defaultValue={query.startDate} />
       <Field label="Дата повернення" name="endDate" type="date" min={today} defaultValue={query.endDate} />

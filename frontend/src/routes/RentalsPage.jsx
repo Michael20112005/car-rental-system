@@ -50,7 +50,7 @@ export default function RentalsPage({ admin = false, extraForms }) {
         <Field label="ID клієнта" name="customerId" inputMode="numeric" pattern="[0-9]+" defaultValue={query.customerId || ''} />
       </>}
     </QueryForm>
-    <Success>{saved ? 'Дію збережено. Стан угоди оновлено.' : location.state?.requested ? 'Заявку на прокат подано.' : null}</Success>
+    <Success>{saved ? 'Дію збережено.' : location.state?.requested ? 'Заявку на прокат подано.' : null}</Success>
     <Result resource={list} retry={refresh}>{(data) => <section className="panel stack">
       <div className="inline-heading"><h2>{admin && query.status === 'REQUESTED' ? 'Черга заявок' : 'Список угод'}</h2><span className="muted">Усього: {data.total}</span></div>
       {data.items.length ? <Table label="Список угод" headers={[

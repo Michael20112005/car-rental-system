@@ -19,8 +19,7 @@ export default function Layout() {
     setBusy(true);
     setError(null);
     try {
-      await session.logout();
-      navigate('/');
+      await session.logout(() => navigate('/', { replace: true }));
     } catch (failure) {
       setError(failure);
     } finally {

@@ -4,7 +4,7 @@ import { useResource } from '../api/useResource.js';
 import { useSession } from '../app/session.jsx';
 import { Alert, Badge, Facts, Field, Money, PageTitle, Result, strategies } from '../components/ui.jsx';
 import { addDays, kyivDate } from '../utils/format.js';
-import { CarArt, PhysicalStatus } from './Catalog.jsx';
+import { CarArt, PhysicalStatus, carTypeLabel } from './Catalog.jsx';
 
 function RentalQuote({ car }) {
   const session = useSession();
@@ -107,7 +107,7 @@ export default function CarDetails() {
   return <>
     <Link className="back-link" to="/cars">← До каталогу</Link>
     <Result resource={car} retry={() => setRevision((value) => value + 1)}>{(data) => <>
-      <PageTitle intro={`${data.carType} · ${data.modelYear}`}>{data.brand} {data.model}</PageTitle>
+      <PageTitle intro={`${carTypeLabel(data.carType)} · ${data.modelYear}`}>{data.brand} {data.model}</PageTitle>
       <div className="details-grid">
         <div className="panel car-profile">
           <CarArt />

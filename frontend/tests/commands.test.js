@@ -1,6 +1,8 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { ApiError } from '../src/api/client.js';
-import { createCommandRunner, customerReturnTo, rentalActions } from '../src/utils/commands.js';
+import { createCommandRunner, customerReturnTo, rentalActions, tabCommandJournal } from '../src/utils/commands.js';
+
+afterEach(() => vi.unstubAllGlobals());
 
 it('reuses the same key and payload after an interrupted response', async () => {
   const failure = new ApiError('Перервано', { code: 'network_error' });
@@ -30,6 +32,26 @@ it('blocks concurrent dispatch and uses a new key for changed parameters', async
   expect(send.mock.calls).toEqual([
     ['/rentals/3/cancel', { reason: 'А' }, 'first'], ['/rentals/3/cancel', { reason: 'Б' }, 'second'],
   ]);
+});
+
+it('restores an uncertain command after reload without storing its payload', async () => {
+  const data = new Map();
+  vi.stubGlobal('sessionStorage', {
+    getItem: (key) => data.get(key) || null,
+    setItem: (key, value) => data.set(key, value),
+    removeItem: (key) => data.delete(key),
+  });
+  const error = new ApiError('З’єднання перервано');
+  const send = vi.fn().mockRejectedValueOnce(error).mockResolvedValue({ rentalId: 4 });
+  const path = '/rentals/4/cancel';
+  const payload = { reason: 'Приватна примітка' };
+  const first = createCommandRunner(send, () => 'first', tabCommandJournal(7));
+  await expect(first(path, payload)).rejects.toBe(error);
+  expect([...data.values()].join('')).not.toContain(payload.reason);
+  const afterReload = createCommandRunner(send, () => 'second', tabCommandJournal(7));
+  await expect(afterReload(path, payload)).resolves.toEqual({ rentalId: 4 });
+  expect(send).toHaveBeenLastCalledWith(path, payload, 'first');
+  expect(data.size).toBe(0);
 });
 
 it('renders only server-provided actions allowed for the current interface', () => {

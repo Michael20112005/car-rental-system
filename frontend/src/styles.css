@@ -135,6 +135,11 @@ th { color: #304963; }
 .switcher { display: flex; flex-wrap: wrap; width: fit-content; gap: 4px; padding: 4px; border-radius: 9px; background: #e4ecf6; }
 .switcher button { padding: 7px 12px; border: 1px solid transparent; background: transparent; color: #354c6a; cursor: pointer; border-radius: 6px; font-size: .92rem; font-weight: 650; }
 .switcher button[aria-pressed="true"] { background: white; border-color: #c2d1e4; color: var(--blue); }
+.report-meta { color: var(--muted); font-size: .88rem; }
+.occupancy { display: grid; gap: 5px; width: min(142px, 100%); min-width: 80px; }
+.occupancy-track { height: 7px; border-radius: 4px; background: #dee9f6; overflow: hidden; }
+.occupancy-track span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+.finance-table th { min-width: 132px; }
 
 @media (max-width: 820px) {
   .shell { width: calc(100% - 36px); }

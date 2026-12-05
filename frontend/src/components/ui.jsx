@@ -56,11 +56,12 @@ export function Field({ label, name, error, hint, as: Control = 'input', childre
   const fieldError = typeof error === 'string' ? error : error?.fields?.[name];
   const description = fieldError || hint;
   const id = useId();
-  return <label className="field">
-    <span>{label}</span>
-    <Control name={name} aria-invalid={fieldError ? 'true' : undefined} aria-describedby={description ? id : undefined} {...props}>{children}</Control>
-    {description && <small id={id} className={fieldError ? 'field-error' : ''}>{description}</small>}
-  </label>;
+  return <div className="field">
+    <label htmlFor={id}>{label}</label>
+    <Control id={id} name={name} aria-invalid={fieldError ? 'true' : undefined}
+      aria-describedby={description ? `${id}-description` : undefined} {...props}>{children}</Control>
+    {description && <small id={`${id}-description`} className={fieldError ? 'field-error' : ''}>{description}</small>}
+  </div>;
 }
 export function SelectField({ choices, all, ...props }) {
   return <Field as="select" {...props}>
