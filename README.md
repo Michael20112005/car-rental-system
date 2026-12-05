@@ -6,6 +6,8 @@
 
 Приймання P08 охопило реєстрацію, тарифи, підтвердження й скасування, два повні прокати, адміністративні операції та звіти. Для захисту підготуйте окрему базу й відкрийте сайт у двох профілях браузера. [Демонстраційний запуск](docs/UI_GUIDE.md#запуск-у-день-захисту) · [Протокол P08](docs/ACCEPTANCE_TEST.md) · [Скриншоти](docs/evidence/INDEX.md)
 
+Аудит P09 зіставляє вимоги варіанта №19 з кодом, REST, тестами й доказами та містить інвентар для UML. [Остаточний аудит](docs/FINAL_AUDIT.md)
+
 ## Середовище
 
 Для відтворення використовуйте Python 3.13, Node.js 22.12+ у гілці 22, npm 10+ і Git. Перевірена конфігурація — Python 3.13.17, Node.js 22.23.5, npm 10.9.9. Backend використовує Flask, Werkzeug, SQLAlchemy та SQLite зі стандартної бібліотеки Python. Frontend використовує React, React Router, Vite, JavaScript, JSX і CSS. За тести відповідають pytest і Vitest.
@@ -160,7 +162,7 @@ Invoke-RestMethod "$api/reports/finance?from=2026-11-20&to=2026-12-07&carId=1" -
 
 ## Тести й збірка
 
-Тести P05 використовують тимчасові SQLite-бази й контрольований годинник. Для перегляду лише тестів прокату виконайте `\.\.venv\Scripts\python.exe -m pytest backend/tests/test_rental_domain.py backend/tests/test_rental_workflow.py backend/tests/test_rental_api.py` з кореня репозиторію.
+Тести P05 використовують тимчасові SQLite-бази й контрольований годинник. Для запуску лише тестів прокату виконайте `.\.venv\Scripts\python.exe -m pytest backend/tests/test_rental_domain.py backend/tests/test_rental_workflow.py backend/tests/test_rental_api.py` з кореня репозиторію.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest backend/tests
