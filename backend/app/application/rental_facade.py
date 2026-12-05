@@ -49,8 +49,11 @@ class RentalFacade:
 
     def quote(self, db: Session, actor: User | None, car_id: int, start: date, end: date) -> tuple[bool, Quote]:
         car, available, _ = fleet.car_details(db, actor, car_id, {"startDate": start, "endDate": end},
-                                              today=kyiv_date(self.clock()))
+                                              today=self.today())
         return available, self.pricing.quote(car, start, end)
+
+    def today(self) -> date:
+        return kyiv_date(self.clock())
 
     def request(self, user_id: int, identity: CommandIdentity, values: dict) -> Receipt:
         return self._execute(user_id, identity, RentalAction.REQUEST, None, values)

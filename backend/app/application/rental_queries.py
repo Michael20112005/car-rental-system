@@ -60,9 +60,7 @@ def actions_and_warnings(db: Session, actor: User, rental: Rental, today: date) 
         warning = ApplicationError("rental_overdue", "Автомобіль прострочено.")
     if rental.status == RentalStatus.RETURNED and rental.daily_rate_minor * rental.billable_days() > MAX_MONEY_MINOR:
         warning = ApplicationError("amount_limit", "Остаточна плата перевищує технічну межу.")
-    if warning and warning.code != "rental_overdue":
-        actions = tuple(action for action in actions if action == RentalAction.CANCEL)
-    if actor.role != UserRole.ADMIN:
+    if actor.role != UserRole.ADMIN or (warning and warning.code != "rental_overdue"):
         actions = tuple(action for action in actions if action == RentalAction.CANCEL)
     warnings = [{"code": warning.code, "message": str(warning)}] if warning else []
     return [action.value.lower() for action in actions], warnings

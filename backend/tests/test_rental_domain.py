@@ -66,6 +66,14 @@ def test_state_delegates_dates_notes_and_approved_transitions():
         rental.settle()
 
 
+def test_billable_days_and_overdue_cutoff_follow_kyiv_midnight():
+    rental = reference_rental()
+    rental.confirm()
+    rental.issue(ISSUED, "Огляд")
+    rental.record_return(datetime(2026, 12, 17, 22, tzinfo=UTC), ReturnCondition.GOOD, None)
+    assert rental.billable_days() == 8 and rental.overdue_days(START) == 1
+
+
 @pytest.mark.parametrize("confirmed", [False, True])
 def test_cancel_is_terminal_before_issue(confirmed):
     rental = reference_rental()

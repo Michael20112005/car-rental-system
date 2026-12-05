@@ -6,13 +6,14 @@ from threading import Barrier
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import event, select
 from sqlalchemy.exc import IntegrityError
 
 from backend.app.application.errors import ApplicationError
 from backend.app.application.rental_facade import CommandIdentity, RentalFacade
 from backend.app.application.settlement import payment_index
-from backend.app.domain.models import CarStatus, Customer, Rental, RentalAction, RentalStatus, ReturnCondition, User, UserRole
+from backend.app.domain.models import Car, CarStatus, Customer, Rental, RentalAction, RentalStatus, ReturnCondition, User, UserRole
+from backend.app.domain.money import MAX_DAILY_RATE_MINOR
 from test_rental_domain import ISSUED, START, reference_car
 
 
@@ -146,17 +147,26 @@ def test_simultaneous_confirmations_have_one_winner(database, workflow):
     facade, clock, client, admin, car = workflow
     ids = [facade.request(client, identity(), agreed_rental(car)).rental_id for _ in range(2)]
     barrier = Barrier(2, timeout=5)
+    connections = []
+
+    def rendezvous(connection, _record):
+        connections.append(connection)
+        barrier.wait()
 
     def attempt(rental_id):
         separate_facade = RentalFacade(database, clock)
-        barrier.wait()
         try:
             return separate_facade.confirm(admin, identity(), rental_id).status.value
         except ApplicationError as error:
             return error.code
 
-    with ThreadPoolExecutor(2) as executor:
-        results = list(executor.map(attempt, ids))
+    event.listen(database.engine, "connect", rendezvous)
+    try:
+        with ThreadPoolExecutor(2) as executor:
+            results = list(executor.map(attempt, ids))
+    finally:
+        event.remove(database.engine, "connect", rendezvous)
+    assert len(connections) == 2 and connections[0] is not connections[1]
     assert sorted(results) == ["CONFIRMED", "period_conflict"]
     with database.transaction() as db:
         assert {rental.status for rental in db.scalars(select(Rental))} == {RentalStatus.CONFIRMED, RentalStatus.REQUESTED}
@@ -177,3 +187,54 @@ def test_adjacent_reservation_cannot_issue_until_physical_return(database, workf
     with database.transaction() as db:
         assert db.get(Rental, first).status is RentalStatus.RETURNED
         assert len(db.scalars(select(Rental).where(Rental.status == RentalStatus.ACTIVE)).all()) == 1
+
+
+def test_concurrent_issue_with_different_keys_creates_one_deposit(database, workflow):
+    facade, clock, _, admin, _ = workflow
+    rental_id = confirmed_rental(workflow)
+    barrier = Barrier(2, timeout=5)
+
+    def attempt(key):
+        barrier.wait()
+        try:
+            return RentalFacade(database, clock).issue(admin, key, rental_id, ISSUE).status.value
+        except ApplicationError as error:
+            return error.code
+
+    with ThreadPoolExecutor(2) as executor:
+        results = list(executor.map(attempt, (identity(), identity())))
+    assert sorted(results) == ["ACTIVE", "invalid_transition"]
+    with database.transaction() as db:
+        rental = db.get(Rental, rental_id)
+        assert len(rental.financial_transactions) == 1
+        assert sum(event.action == RentalAction.ISSUE for event in rental.events) == 1
+
+
+def test_admin_can_close_an_active_rental_after_customer_deactivation(database, workflow):
+    facade, _, client, admin, _ = workflow
+    rental_id = confirmed_rental(workflow)
+    facade.issue(admin, identity(), rental_id, ISSUE)
+    with database.transaction() as db:
+        db.get(User, client).is_active = False
+    facade.record_return(admin, identity(), rental_id, {"condition": ReturnCondition.GOOD})
+    assert facade.settle(admin, identity(), rental_id, PAYMENTS).status is RentalStatus.COMPLETED
+
+
+def test_excessive_final_amount_blocks_settlement_without_undoing_return(database, workflow):
+    facade, clock, client, admin, car_id = workflow
+    with database.transaction() as db:
+        car = db.get(Car, car_id)
+        car.model_year = START.year
+        car.base_daily_rate_minor = MAX_DAILY_RATE_MINOR
+    values = agreed_rental(car_id, days=1) | {"expectedRentalMinor": MAX_DAILY_RATE_MINOR}
+    rental_id = facade.request(client, identity(), values).rental_id
+    facade.confirm(admin, identity(), rental_id)
+    facade.issue(admin, identity(), rental_id, ISSUE)
+    clock.now += timedelta(days=1001)
+    facade.record_return(admin, identity(), rental_id, {"condition": ReturnCondition.GOOD})
+    with pytest.raises(ApplicationError) as refused:
+        facade.settle(admin, identity(), rental_id, PAYMENTS)
+    assert refused.value.code == "amount_limit"
+    with database.transaction() as db:
+        rental = db.get(Rental, rental_id)
+        assert rental.status is RentalStatus.RETURNED and len(rental.financial_transactions) == 1

@@ -6,7 +6,7 @@ from flask import request
 from ..application.errors import ApplicationError
 
 
-def payload(validators, *, partial: bool = False) -> dict:
+def payload(validators, *, partial: bool = False, optional=()) -> dict:
     body = request.get_json()
     if not isinstance(body, dict):
         raise ApplicationError("validation_error", "Очікується JSON-об’єкт.", {"body": "Потрібен об’єкт."})
@@ -14,7 +14,7 @@ def payload(validators, *, partial: bool = False) -> dict:
     if partial and not body:
         errors["body"] = "Вкажіть принаймні одне поле."
     if not partial:
-        errors.update({name: "Обов’язкове поле." for name in validators.keys() - body.keys()})
+        errors.update({name: "Обов’язкове поле." for name in validators.keys() - body.keys() - set(optional)})
     return validate(body, validators, errors)
 
 
@@ -67,7 +67,7 @@ def query_boolean(value: str) -> bool:
 
 def integer_field(minimum: int, maximum: int, *, from_query: bool = False):
     def parse(value):
-        if from_query and isinstance(value, str) and re.fullmatch(r"[0-9]{1,12}", value):
+        if from_query and isinstance(value, str) and re.fullmatch(r"[0-9]{1,19}", value):
             value = int(value)
         if type(value) is not int or not minimum <= value <= maximum:
             raise ValueError(f"Вкажіть ціле число від {minimum} до {maximum}.")

@@ -13,6 +13,7 @@ def create_app(config: dict | None = None) -> Flask:
 
     from .api import api
     from .api.errors import http_error, suppress_development_request_logs
+    from .application.rental_facade import RentalFacade, utc_now
     from .cli import register_commands
     from .config import load_config, valid_session_secret
     from .persistence.transactions import Database
@@ -25,7 +26,9 @@ def create_app(config: dict | None = None) -> Flask:
         app.secret_key = None
 
     path = Path(app.config["DATABASE_PATH"]).expanduser().resolve()
-    app.extensions["database"] = Database(path)
+    database = Database(path)
+    app.extensions["database"] = database
+    app.extensions["rental_facade"] = RentalFacade(database, app.config.get("RENTAL_CLOCK", utc_now))
     app.register_blueprint(api)
     app.register_error_handler(HTTPException, http_error)
     suppress_development_request_logs()
