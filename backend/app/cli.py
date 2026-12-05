@@ -1,4 +1,3 @@
-import re
 from datetime import UTC, datetime
 
 import click
@@ -9,11 +8,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.security import generate_password_hash
 
 from .demo import demo_cars
+from .domain.credentials import normalize_email, validate_new_password
 from .domain.models import Car, User, UserRole
 from .persistence.transactions import Database
-
-
-EMAIL_PATTERN = re.compile(r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z0-9]+")
 
 
 def register_commands(app: Flask) -> None:
@@ -46,13 +43,16 @@ def init_db() -> None:
 @with_appcontext
 def create_admin(email: str) -> None:
     """Create a local administrator and prompt for a hidden password."""
-    email = email.strip().lower()
-    if len(email) > 254 or EMAIL_PATTERN.fullmatch(email) is None:
+    try:
+        email = normalize_email(email)
+    except ValueError:
         raise click.BadParameter("Enter a valid email address.", param_hint="--email")
 
     database = initialized_database()
     password = click.prompt("Password", hide_input=True, confirmation_prompt=True)
-    if not 12 <= len(password) <= 256 or not password.strip():
+    try:
+        validate_new_password(password)
+    except ValueError:
         raise click.ClickException("Use a password of 12–256 characters with at least one non-whitespace character.")
     password_hash = generate_password_hash(password, method="scrypt")
 

@@ -17,6 +17,7 @@ class Database:
             URL.create("sqlite+pysqlite", database=str(path)),
             connect_args={"autocommit": LEGACY_TRANSACTION_CONTROL},
             poolclass=NullPool,
+            hide_parameters=True,
         )
         event.listen(self.engine, "connect", configure_connection)
         event.listen(self.engine, "begin", begin_transaction)

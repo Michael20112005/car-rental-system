@@ -9,19 +9,24 @@ if TYPE_CHECKING:
 
 def create_app(config: dict | None = None) -> Flask:
     from flask import Flask
+    from werkzeug.exceptions import HTTPException
 
     from .api import api
+    from .api.errors import http_error
     from .cli import register_commands
-    from .config import load_config
+    from .config import load_config, valid_session_secret
     from .persistence.transactions import Database
 
     app = Flask(__name__)
     app.config.from_mapping(load_config(app.instance_path))
     if config is not None:
         app.config.update(config)
+    if not valid_session_secret(app.secret_key):
+        app.secret_key = None
 
     path = Path(app.config["DATABASE_PATH"]).expanduser().resolve()
     app.extensions["database"] = Database(path)
     app.register_blueprint(api)
+    app.register_error_handler(HTTPException, http_error)
     register_commands(app)
     return app
