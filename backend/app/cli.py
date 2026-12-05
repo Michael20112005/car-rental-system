@@ -11,12 +11,14 @@ from .demo import demo_cars
 from .domain.credentials import normalize_email, validate_new_password
 from .domain.models import Car, User, UserRole
 from .persistence.transactions import Database
+from .report_demo import seed_report_demo
 
 
 def register_commands(app: Flask) -> None:
     app.cli.add_command(init_db)
     app.cli.add_command(create_admin)
     app.cli.add_command(seed_demo)
+    app.cli.add_command(seed_report_demo)
 
 
 def initialized_database() -> Database:

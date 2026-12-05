@@ -14,6 +14,7 @@ def create_app(config: dict | None = None) -> Flask:
     from .api import api
     from .api.errors import http_error, suppress_development_request_logs
     from .application.rental_facade import RentalFacade, utc_now
+    from .application.report_creators import FinanceReportCreator, OccupancyReportCreator
     from .cli import register_commands
     from .config import load_config, valid_session_secret
     from .persistence.transactions import Database
@@ -29,6 +30,9 @@ def create_app(config: dict | None = None) -> Flask:
     database = Database(path)
     app.extensions["database"] = database
     app.extensions["rental_facade"] = RentalFacade(database, app.config.get("RENTAL_CLOCK", utc_now))
+    report_clock = app.config.get("REPORT_CLOCK", utc_now)
+    app.extensions["occupancy_report_creator"] = OccupancyReportCreator(database, report_clock)
+    app.extensions["finance_report_creator"] = FinanceReportCreator(database, report_clock)
     app.register_blueprint(api)
     app.register_error_handler(HTTPException, http_error)
     suppress_development_request_logs()

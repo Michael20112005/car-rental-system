@@ -10,6 +10,7 @@ from ..application.errors import ApplicationError
 
 STATUS = {
     "validation_error": 422,
+    "report_amount_range": 422,
     "invalid_credentials": 401,
     "authentication_required": 401,
     "forbidden": 403,

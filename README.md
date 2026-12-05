@@ -2,7 +2,7 @@
 
 Система прокату автомобілів, варіант №19 курсової роботи з дисципліни «Документування програмного забезпечення та шаблони проектування», Національний університет «Львівська політехніка».
 
-На P05 API підтримує автентифікацію, автопарк і профілі клієнтів, а також повний цикл прокату від розрахунку до завершення угоди. Видача, приймання, застава, штраф і симульована оплата мають окремі правила та фінансові записи. React показує стан з’єднання, а робочі сценарії наразі виконуються через REST. Звітність і робочі вебсторінки заплановано для наступних етапів. [Проєктний план](docs/PROJECT_PLAN.md)
+На P06 API підтримує автентифікацію, керування автопарком і клієнтами, повний цикл прокату та два адміністративні звіти. React показує стан з’єднання. Робочі сценарії доступні через REST, повноцінний інтерфейс заплановано на P07. [Проєктний план](docs/PROJECT_PLAN.md)
 
 ## Середовище
 
@@ -111,6 +111,37 @@ Invoke-RestMethod "$api/auth/logout" -Method Post -WebSession $rentalSession `
 Для демонстрації одного дня виберіть `READY` авто й задайте поточну дату `Europe/Kyiv` як `startDate`. Наступний календарний день підходить як `endDate`, навіть якщо прийняти автомобіль у той самий день. Після видачі й приймання у стані `GOOD` розрахунок потребує `rentalPaymentReceived: true` і `depositRefunded: true`. Суми передаються в копійках. Застава в публічній пропозиції дає приблизне уявлення про вартість придбання через погоджений відсоток.
 
 Strategy розраховує тариф, State керує переходами, Facade координує ціни, доступність, стан і фінансовий журнал у транзакції. Проводки симулюють платежі. [Карта реалізації та підготовка до захисту](docs/RENTAL_WORKFLOW.md)
+
+## Звіти та демонстраційна БД
+
+`GET /api/v1/reports/occupancy` і `GET /api/v1/reports/finance` доступні активному адміністратору. Обидва приймають `from` і `to` як дати `YYYY-MM-DD` та необов’язковий `carId`. Період `[from, to)` задається в `Europe/Kyiv`, має тривалість 1–366 днів і починається сьогодні або раніше. `asOf` фіксується один раз у UTC. Майбутня частина періоду не додає фактичних показників.
+
+Для демонстрації з кореня репозиторію створіть новий файл. Команда виводить рекомендовані дати звіту. Після її виконання спрямуйте Flask на цей файл і створіть адміністратора для демонстрації.
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app backend.app:create_app seed-report-demo --database instance/report-demo.sqlite3
+$env:CAR_RENTAL_DATABASE_PATH = 'instance/report-demo.sqlite3'
+.\.venv\Scripts\python.exe -m flask --app backend.app:create_app create-admin --email admin@example.test
+```
+
+Демобаза має шість авто та три вигадані угоди, створені через P05: дві завершені з поверненням застави, зокрема одна зі штрафом, і одна активна з відкритою заставою. Внутрішні облікові записи сценарію вимкнено. Наявний цільовий файл зберігається при повторному виклику. Звичайний `seed-demo` наповнює автопарк.
+
+Після запуску Flask із локальним ключем сесії увійдіть адміністратором. Наприклад, для демобази, створеної 6 грудня 2026 року:
+
+```powershell
+$api = 'http://127.0.0.1:5000/api/v1'
+$guest = Invoke-RestMethod "$api/auth/session" -SessionVariable reportSession
+$credential = Get-Credential -UserName 'admin@example.test' -Message 'Адміністратор демобази'
+$loginBody = @{ email = $credential.UserName; password = $credential.GetNetworkCredential().Password }
+Invoke-RestMethod "$api/auth/login" -Method Post -ContentType 'application/json' -WebSession $reportSession `
+  -Headers @{ 'X-CSRF-Token' = $guest.csrfToken } -Body ($loginBody | ConvertTo-Json) | Out-Null
+Invoke-RestMethod "$api/reports/occupancy?from=2026-11-20&to=2026-12-07" -WebSession $reportSession
+Invoke-RestMethod "$api/reports/finance?from=2026-11-20&to=2026-12-07&carId=1" -WebSession $reportSession
+```
+
+- **Зайнятість.** `occupiedSeconds` — довжина об’єднання фактичних інтервалів прокату в звітному періоді й межах обліку авто. `fleetSeconds` — час на обліку. У JSON також є `occupiedHours`, `fleetHours` та `occupancyPercent`, округлені до сотих. За нульового знаменника частка дорівнює `null`. `operationalStatus` і `currentlyOccupied` в `items` показують стан під час формування звіту. Підсумок використовує суми секунд. 36 годин із 72 дають 50%, а разом з іншим авто з 24 годинами на обліку і без прокату — 37,5%.
+- **Фінанси.** `items` і `totals` містять `rentalRevenueMinor`, `depositReceivedMinor`, `depositRefundedMinor`, `depositAppliedMinor`, `penaltyReceivedMinor`, `penaltyRevenueMinor`, `totalRevenueMinor`, `openingDepositBalanceMinor` і `closingDepositBalanceMinor`. Джерело — проведені записи журналу, `currency` — `UAH`. Дохід складається з оплати прокату, зарахувань застави й прямих оплат штрафу. Заключний залишок застави дорівнює початковому плюс внески мінус повернення й зарахування. Для P05-D дохід 9 452 грн, для P05-E — 29 796 грн. Обидві угоди мають нульовий кінцевий залишок.
+- `items` включає архівні авто та авто без операцій. При `carId` підсумок стосується вибраного автомобіля. Грошові значення передаються цілими копійками в межах `Number.MAX_SAFE_INTEGER`. Перевищення дає `422 report_amount_range`. [Factory Method у коді](docs/RENTAL_WORKFLOW.md#factory-method--створення-звіту)
 
 ## Тести й збірка
 

@@ -69,4 +69,12 @@ rental.issue(now, condition_note)
 | YAGNI | Підтвердження платежів надає адміністратор. Для повторів використовується вже наявний журнал подій. |
 | Separation of Concerns | API перевіряє запит, фасад координує сценарій, домен визначає формули та стан, SQLAlchemy відповідає за збереження. |
 
-Почніть підготовку з `PricingService.quote()`, `Rental.record_return()` і `RentalFacade.issue()`. Потім перегляньте еталонні тести `test_reference_quotes_a_and_b` та `test_reference_settlements_record_exact_amounts`. Factory Method для двох звітів спроєктовано на P06. [Проєктний план](PROJECT_PLAN.md)
+Почніть підготовку з `PricingService.quote()`, `Rental.record_return()` і `RentalFacade.issue()`. Потім перегляньте еталонні тести `test_reference_quotes_a_and_b` та `test_reference_settlements_record_exact_amounts`. [Проєктний план](PROJECT_PLAN.md)
+
+## Factory Method · створення звіту
+
+Factory Method делегує підкласам створення конкретного звіту. Обидва маршрути використовують спільний порядок перевірки доступу, дат і транзакції читання. `Report` — Product, `OccupancyReport` і `FinanceReport` — Concrete Product з власним `build()`. `ReportCreator` — Creator зі спільним `generate()`, а `OccupancyReportCreator` і `FinanceReportCreator` — Concrete Creator із перевизначеним `create_report()`. [Фабричні методи](../backend/app/application/report_creators.py), [продукти звітності](../backend/app/application/reports.py)
+
+Для захисту викличте `GET /reports/occupancy` і `GET /reports/finance` як адміністратор на демобазі. Простежте шлях у [контролері](../backend/app/api/reports.py) до `generate()`, далі до `create_report()` і відповідного `build()`. У зайнятості `build()` обрізає та об’єднує фактичні інтервали. У фінансах `build()` групує проводки і переносить попередній залишок застави. Strategy вибирає алгоритм тарифікації. Factory Method вибирає тип створюваного звіту через підклас Creator.
+
+У звітах **OCP** видно у можливості додати Creator і Product до спільного процесу. **LSP** підтримують обидва продукти з контрактом `Report.build()`. **SRP** розподіляє агрегацію між двома продуктами. **GRASP Controller** видно в двох маршрутах, які передають запит Creator. **DRY** забезпечує один `generate()` для меж і транзакції, а **KISS** — прямі вибірки з SQLite та підрахунки в Python.
