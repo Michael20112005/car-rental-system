@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { useResource } from '../api/useResource.js';
 import { dateLabel, timeLabel } from '../utils/format.js';
@@ -19,10 +20,16 @@ export function SettlementFacts({ data }) {
 }
 
 export default function RentalDetails({ detail, path, revision, refresh, admin, children }) {
+  const heading = useRef(null);
   const deposit = useResource(`${path}/deposit`, undefined, revision);
   const penalty = useResource(`${path}/penalty`, undefined, revision);
+  useEffect(() => {
+    const target = heading.current;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }, []);
   return <section className="panel rental-detail stack" aria-labelledby="rental-detail-heading">
-    <div className="inline-heading"><h2 id="rental-detail-heading">Угода №{detail.id} · {detail.car.brand} {detail.car.model}</h2><Status value={detail.status} /></div>
+    <div className="inline-heading"><h2 id="rental-detail-heading" ref={heading} tabIndex={-1}>Угода №{detail.id} · {detail.car.brand} {detail.car.model}</h2><Status value={detail.status} /></div>
     {admin && <Link to={`/admin/customers?customerId=${detail.customerId}`}>Профіль клієнта №{detail.customerId}</Link>}
     {detail.warnings.map((warning) => <div key={warning.code} className="notice notice-warning" role="status">{warning.message}</div>)}
     <Facts entries={[

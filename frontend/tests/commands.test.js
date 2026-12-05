@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { ApiError } from '../src/api/client.js';
-import { createCommandRunner, customerReturnTo, rentalActions, tabCommandJournal } from '../src/utils/commands.js';
+import { createCommandRunner, customerReturnTo, pendingRentalRequest, rentalActions, tabCommandJournal } from '../src/utils/commands.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -52,6 +52,28 @@ it('restores an uncertain command after reload without storing its payload', asy
   await expect(afterReload(path, payload)).resolves.toEqual({ rentalId: 4 });
   expect(send).toHaveBeenLastCalledWith(path, payload, 'first');
   expect(data.size).toBe(0);
+});
+
+it('recovers the original rental request across reload and scopes it to the customer and car', async () => {
+  const data = new Map();
+  vi.stubGlobal('sessionStorage', {
+    getItem: (key) => data.get(key) || null,
+    setItem: (key, value) => data.set(key, value),
+    removeItem: (key) => data.delete(key),
+  });
+  const payload = {
+    carId: 9, startDate: '2026-12-06', endDate: '2026-12-07',
+    expectedRentalMinor: 182400, expectedDepositMinor: 5850000,
+  };
+  const send = vi.fn().mockRejectedValueOnce(new ApiError('Немає зв’язку')).mockResolvedValue({ rentalId: 12 });
+  const initial = createCommandRunner(send, () => 'original', tabCommandJournal(4));
+  await expect(initial('/rentals', payload)).rejects.toThrow('Немає зв’язку');
+  expect(pendingRentalRequest(4, 10)).toBeNull();
+  expect(pendingRentalRequest(5, 9)).toBeNull();
+  const restarted = createCommandRunner(send, () => 'fresh', tabCommandJournal(4));
+  await expect(restarted('/rentals', pendingRentalRequest(4, 9))).resolves.toEqual({ rentalId: 12 });
+  expect(send).toHaveBeenLastCalledWith('/rentals', payload, 'original');
+  expect(pendingRentalRequest(4, 9)).toBeNull();
 });
 
 it('renders only server-provided actions allowed for the current interface', () => {
