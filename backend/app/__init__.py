@@ -11,6 +11,7 @@ def create_app(config: dict | None = None) -> Flask:
     from flask import Flask
 
     from .api import api
+    from .cli import register_commands
     from .config import load_config
     from .persistence.transactions import Database
 
@@ -22,4 +23,5 @@ def create_app(config: dict | None = None) -> Flask:
     path = Path(app.config["DATABASE_PATH"]).expanduser().resolve()
     app.extensions["database"] = Database(path)
     app.register_blueprint(api)
+    register_commands(app)
     return app
