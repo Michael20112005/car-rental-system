@@ -2,7 +2,7 @@ from flask import Blueprint, url_for
 
 from ..application import fleet
 from ..domain.models import CarStatus
-from ..persistence.schema import MAX_DAILY_RATE_MINOR, MAX_MONEY_MINOR
+from ..domain.money import MAX_DAILY_RATE_MINOR, MAX_MONEY_MINOR
 from .security import admin_write, api_database, session_user
 from .validation import PAGINATION, integer_field, iso_date, payload, query, text_field
 

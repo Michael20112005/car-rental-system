@@ -13,11 +13,9 @@ from sqlalchemy import (
 )
 
 from ..domain.models import CarStatus, RentalAction, RentalStatus, ReturnCondition, TransactionKind, UserRole
+from ..domain.money import MAX_DAILY_RATE_MINOR, MAX_MONEY_MINOR
 from .types import CalendarDate, MinorUnits, UtcSeconds
 
-
-MAX_MONEY_MINOR = 10_000_000_000
-MAX_DAILY_RATE_MINOR = 10_000_000
 
 metadata = MetaData(naming_convention={
     "pk": "pk_%(table_name)s",

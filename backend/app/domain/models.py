@@ -1,6 +1,17 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import StrEnum
+from typing import TYPE_CHECKING
+from zoneinfo import ZoneInfo
+
+if TYPE_CHECKING:
+    from .rental_states import RentalState
+
+
+def kyiv_date(moment: datetime) -> date:
+    return moment.astimezone(ZoneInfo("Europe/Kyiv")).date()
 
 
 class UserRole(StrEnum):
@@ -101,6 +112,46 @@ class Rental:
     issue_condition_note: str | None = None
     return_condition: ReturnCondition | None = None
     return_condition_note: str | None = None
+
+    @property
+    def state(self) -> RentalState:
+        from .rental_states import STATES
+
+        return STATES[self.status]
+
+    @property
+    def planned_days(self) -> int:
+        return (self.expected_return_date - self.planned_start_date).days
+
+    @property
+    def planned_rental_minor(self) -> int:
+        return self.daily_rate_minor * self.planned_days
+
+    def billable_days(self) -> int:
+        if self.issued_at is None or self.returned_at is None:
+            return self.planned_days
+        return max(self.planned_days, (kyiv_date(self.returned_at) - kyiv_date(self.issued_at)).days)
+
+    def overdue_days(self, today: date) -> int:
+        if self.issued_at is None:
+            return 0
+        end = kyiv_date(self.returned_at) if self.returned_at is not None else today
+        return max(0, (end - self.expected_return_date).days)
+
+    def confirm(self) -> None:
+        self.state.confirm(self)
+
+    def cancel(self) -> None:
+        self.state.cancel(self)
+
+    def issue(self, issued_at: datetime, condition_note: str) -> None:
+        self.state.issue(self, issued_at, condition_note)
+
+    def record_return(self, returned_at: datetime, condition: ReturnCondition, condition_note: str | None) -> None:
+        self.state.record_return(self, returned_at, condition, condition_note)
+
+    def settle(self) -> None:
+        self.state.settle(self)
 
 
 @dataclass(kw_only=True, eq=False)
