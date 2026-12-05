@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="823" viewBox="0 0 1260 823" role="img">
+<title>ER-діаграма SQLite</title>
+<defs><marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L11 6L1 11" fill="none" stroke="#405C73" stroke-width="1.4"/></marker><marker id="general" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="white" stroke="#405C73" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="1260" height="823" rx="0" fill="white" stroke="none" stroke-width="1.25"/>
+<text x="630.0" y="33" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#17324A" font-weight="700">ER-діаграма SQLite</text>
+<text x="630" y="62" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#17324A">PK — первинний ключ  ·  FK — зовнішній ключ  ·  UQ — унікальність  ·  ? — NULL</text>
+<polyline points="366,168 449,168" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="372" y="159" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="402" y="159" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..1</text>
+<polyline points="620,213 620,300" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="628" y="236" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="628" y="292" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..*</text>
+<polyline points="910,198 848,198 848,353 787,353" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="883" y="188" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="795" y="342" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..*</text>
+<polyline points="449,414 384,414 384,577 371,577" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="420" y="406" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="393" y="567" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..*</text>
+<polyline points="620,496 620,569" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="629" y="520" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="629" y="562" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..1</text>
+<polyline points="787,422 858,422 858,579 889,579" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="795" y="414" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="846" y="599" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">0..*</text>
+<polyline points="51,189 23,189 23,612 45,612" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="30" y="181" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="17" y="633" font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#17324A">0..*</text>
+<polyline points="111,105 111,83 1226,83 1226,613 1217,613" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="121" y="103" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">1</text>
+<text x="1222" y="636" font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#17324A">0..*</text>
+<rect x="51" y="105" width="315" height="174" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="51" y="105" width="315" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="208.5" y="128" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">users</text>
+<text x="60" y="157" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="60" y="179" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">UQ  email  TEXT</text>
+<text x="60" y="201" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">password_hash  TEXT</text>
+<text x="60" y="223" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">role  VARCHAR(8)</text>
+<text x="60" y="245" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">is_active  BOOLEAN</text>
+<text x="60" y="267" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">created_at  TEXT</text>
+<rect x="449" y="105" width="338" height="108" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="449" y="105" width="338" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="618.0" y="128" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">customers</text>
+<text x="458" y="157" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="458" y="179" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">FK UQ  user_id  INTEGER</text>
+<text x="458" y="201" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">full_name, address, phone  TEXT</text>
+<rect x="910" y="105" width="299" height="218" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="910" y="105" width="299" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="1059.5" y="128" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">cars</text>
+<text x="919" y="157" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="919" y="179" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">UQ  inventory_code  TEXT</text>
+<text x="919" y="201" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">brand, model, car_type  TEXT</text>
+<text x="919" y="223" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">model_year  INTEGER</text>
+<text x="919" y="245" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">acquisition_cost_minor  INTEGER</text>
+<text x="919" y="267" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">base_daily_rate_minor  INTEGER</text>
+<text x="919" y="289" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">operational_status  VARCHAR(11)</text>
+<text x="919" y="311" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">created_at, archived_at?  TEXT</text>
+<rect x="449" y="300" width="338" height="196" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="449" y="300" width="338" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="618.0" y="323" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">rentals</text>
+<text x="458" y="352" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="458" y="374" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">FK  customer_id, car_id  INTEGER</text>
+<text x="458" y="396" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">status  VARCHAR(9)</text>
+<text x="458" y="418" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">planned_start_date, expected_return_date  TEXT</text>
+<text x="458" y="440" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">issued_at?, returned_at?  TEXT</text>
+<text x="458" y="462" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">daily_rate_minor, deposit_due_minor  INTEGER</text>
+<text x="458" y="484" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">UQ car_id WHERE status = ACTIVE</text>
+<rect x="45" y="550" width="326" height="174" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="45" y="550" width="326" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="208.0" y="573" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">rental_events</text>
+<text x="54" y="602" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="54" y="624" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">FK  rental_id, actor_user_id  INTEGER</text>
+<text x="54" y="646" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">action  VARCHAR(7)</text>
+<text x="54" y="668" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">recorded_at, idempotency_key  TEXT</text>
+<text x="54" y="690" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">request_hash  TEXT</text>
+<text x="54" y="712" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">UQ (actor_user_id, idempotency_key)</text>
+<rect x="449" y="569" width="338" height="130" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="449" y="569" width="338" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="618.0" y="592" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">penalties</text>
+<text x="458" y="621" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="458" y="643" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">FK UQ  rental_id  INTEGER</text>
+<text x="458" y="665" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">amount_minor  INTEGER</text>
+<text x="458" y="687" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">policy_version  TEXT</text>
+<rect x="889" y="550" width="328" height="174" rx="8" fill="white" stroke="#405C73" stroke-width="1.25"/>
+<rect x="889" y="550" width="328" height="34" rx="8" fill="#ECF2F7" stroke="#405C73" stroke-width="1.25"/>
+<text x="1053.0" y="573" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">financial_transactions</text>
+<text x="898" y="602" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">PK  id  INTEGER</text>
+<text x="898" y="624" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">FK  rental_id, actor_user_id  INTEGER</text>
+<text x="898" y="646" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">kind  VARCHAR(16)</text>
+<text x="898" y="668" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">posted_at  TEXT</text>
+<text x="898" y="690" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">amount_minor  INTEGER</text>
+<text x="898" y="712" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">UQ (rental_id, kind)</text>
+<text x="49" y="761" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">FK вказують на id, усі мають NOT NULL і ON DELETE RESTRICT. Вісім FK показано суцільними зв’язками.</text>
+<text x="49" y="789" font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#17324A">Дата й UTC-час мають тип TEXT. Грошові суми — INTEGER у копійках. BOOLEAN має числову affinity SQLite.</text>
+</svg>

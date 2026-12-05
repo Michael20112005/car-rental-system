@@ -1,0 +1,56 @@
+@startuml
+skinparam defaultFontName Arial Narrow
+skinparam defaultFontSize 21
+skinparam TitleFontSize 22
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #344F66
+skinparam ParticipantBorderColor #57748B
+skinparam ParticipantBackgroundColor #EEF4FA
+skinparam LifeLineBorderColor #8298AB
+skinparam SequenceGroupBorderColor #68849B
+skinparam SequenceGroupBackgroundColor #F1F5F9
+skinparam sequenceMessageAlign center
+hide footbox
+title Видача автомобіля
+
+actor "Адміністратор" as U
+participant "React\nIssueCar\nRentalCommands" as UI
+participant "Flask REST\napi/rentals.py" as API
+participant "RentalFacade" as F #EADCF8
+participant "HandoverService\nSettlementService" as H #EADCF8
+participant "Rental\nConfirmedState" as S #DEF2DF
+database "Database\nSQLAlchemy · SQLite" as DB
+
+U -> UI : Опис стану й застава
+UI -> UI : submit()\nSessionProvider.\nrunCommand()
+UI -> API : POST /rentals/{id}/issue\nX-CSRF-Token\nIdempotency-Key
+API -> API : CSRF і JSON\nissue() → invoke()\nUUID і хеш
+API -> F : issue(…)
+F -> F : _execute(...)
+F -> DB : Database.transaction(immediate=True)\nBEGIN IMMEDIATE
+F -> DB : Актуальні права, доступ до Rental, пошук RentalEvent\nза actor_user_id + idempotency_key
+
+alt Та сама команда вже виконана
+  DB --> F : Попередній RentalEvent
+  F -> DB : Завершити транзакцію читання квитанції
+  F --> API : Receipt.from_event(event)
+  API --> UI : 200 · попередня квитанція
+else Нова дозволена команда
+  F -> S : state.require_action(ISSUE)
+  F -> H : HandoverService.\nissue(…)
+  H -> DB : pickup_problem(): дата, резерв і фізична наявність
+  H -> H : SettlementService.\nrecord_deposit(...)
+  H -> DB : db.add(DEPOSIT_RECEIVED)
+  H -> S : Rental.issue(…)
+  S -> S : ConfirmedState.issue(…)\nчас, опис, ACTIVE
+  F -> DB : flush(); db.add(RentalEvent ISSUE); flush()
+  F -> DB : COMMIT на виході з Database.transaction()
+  F --> API : Receipt
+  API --> UI : 200 · квитанція
+else Відмова в транзакції або помилка запису
+  F -> DB : Вихід з винятком · ROLLBACK
+  F --> API : Помилка
+  API --> UI : Структурована HTTP-помилка
+end
+@enduml

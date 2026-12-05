@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1204" height="810" viewBox="0 0 1204 810" role="img">
+<title>Варіанти використання</title>
+<defs><marker id="arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L11 6L1 11" fill="none" stroke="#405C73" stroke-width="1.4"/></marker><marker id="general" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="white" stroke="#405C73" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="1204" height="810" rx="0" fill="white" stroke="none" stroke-width="1.25"/>
+<text x="602.0" y="33" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#17324A" font-weight="700">Варіанти використання</text>
+<rect x="139" y="53" width="880" height="717" rx="11" fill="white" stroke="#A9BAC9" stroke-width="1.25"/>
+<text x="152" y="77" font-family="Arial, sans-serif" font-size="17" text-anchor="start" fill="#17324A" font-weight="700">Система прокату автомобілів</text>
+<text x="303" y="103" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17324A" font-weight="700">Каталог і кабінет</text>
+<text x="848" y="103" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17324A" font-weight="700">Робота адміністратора</text>
+<circle cx="64" cy="192" r="8" fill="white" stroke="#405C73" stroke-width="1.7"/>
+<polyline points="64,200 64,228 51,246" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="64,228 77,246" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="48,209 80,209" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="64" y="267" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">Гість</text>
+<circle cx="64" cy="406" r="8" fill="white" stroke="#405C73" stroke-width="1.7"/>
+<polyline points="64,414 64,442 51,460" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="64,442 77,460" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="48,423 80,423" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="64" y="481" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">Клієнт</text>
+<circle cx="1120" cy="376" r="8" fill="white" stroke="#405C73" stroke-width="1.7"/>
+<polyline points="1120,384 1120,412 1107,430" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1120,412 1133,430" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1104,393 1136,393" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<text x="1120" y="533" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#17324A" font-weight="700">Адміністратор</text>
+<polyline points="82,201 171,146" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,210 171,203" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,219 171,260" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,228 171,317" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,419 171,260" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,430 171,317" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,441 171,383" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,452 171,449" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,365 974,132" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,374 974,188" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,383 974,244" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,392 974,300" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,401 974,368" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,410 974,436" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,419 974,504" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,428 974,568" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,437 974,625" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,455 105,455 105,695 412,695" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="82,467 94,467 94,744 496,744" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,454 1040,477 1040,695 684,695" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<polyline points="1103,466 1056,485 1056,744 600,744" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round"/>
+<ellipse cx="294" cy="146" rx="123.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="152.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Зареєструватися</text>
+<ellipse cx="294" cy="203" rx="123.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="209.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Увійти</text>
+<ellipse cx="294" cy="260" rx="123.0" ry="28" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="257.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Переглянути каталог</text>
+<text x="294" y="275.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">і доступність</text>
+<ellipse cx="294" cy="317" rx="123.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="323.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Розрахувати вартість</text>
+<ellipse cx="294" cy="383" rx="123.0" ry="28" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="380.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Подати заявку</text>
+<text x="294" y="398.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">зокрема повторно</text>
+<ellipse cx="294" cy="449" rx="123.0" ry="28" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="294" y="446.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Переглянути власні угоди</text>
+<text x="294" y="464.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">історія, застава, штраф</text>
+<ellipse cx="848" cy="132" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="138.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Керувати автопарком</text>
+<ellipse cx="848" cy="188" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="194.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Керувати клієнтами</text>
+<ellipse cx="848" cy="244" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="250.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Переглянути всі угоди</text>
+<ellipse cx="848" cy="300" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="306.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Підтвердити бронювання</text>
+<ellipse cx="848" cy="368" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="374.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Оформити видачу</text>
+<ellipse cx="848" cy="436" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="442.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Прийняти автомобіль</text>
+<ellipse cx="848" cy="504" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="510.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Виконати розрахунок</text>
+<ellipse cx="848" cy="568" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="574.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Сформувати звіт зайнятості</text>
+<ellipse cx="848" cy="625" rx="126.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="848" y="631.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Сформувати фінансовий звіт</text>
+<ellipse cx="548" cy="695" rx="136.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="548" y="701.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Скасувати заявку або бронювання</text>
+<ellipse cx="548" cy="744" rx="52.0" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="548" y="750.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Вийти</text>
+<ellipse cx="517" cy="368" rx="101.5" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="517" y="374.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Підтвердити заставу</text>
+<ellipse cx="517" cy="436" rx="101.5" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="517" y="442.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Оцінити стан</text>
+<ellipse cx="517" cy="504" rx="108.0" ry="28" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="517" y="501.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Врегулювати заставу</text>
+<text x="517" y="519.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">повернення / зарахування</text>
+<ellipse cx="517" cy="568" rx="101.5" ry="22" fill="#EEF4FA" stroke="#405C73" stroke-width="1.25"/>
+<text x="517" y="574.0" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#17324A">Нарахувати штраф</text>
+<polyline points="722,368 619,368" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="670" y="360" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#17324A">«include»</text>
+<polyline points="722,436 619,436" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="670" y="428" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#17324A">«include»</text>
+<polyline points="722,504 625,504" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="670" y="496" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#17324A">«include»</text>
+<polyline points="618,568 706,568 706,463 772,453" fill="none" stroke="#405C73" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="624" y="553" font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#17324A">«extend»</text>
+<text x="435" y="610" font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#17324A">[виявлено пошкодження]</text>
+<text x="155" y="791" font-family="Arial, sans-serif" font-size="15" text-anchor="start" fill="#17324A">Передумова для захищених дій — активна сесія з відповідною роллю.</text>
+</svg>
